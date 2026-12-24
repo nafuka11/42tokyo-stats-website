@@ -1,7 +1,7 @@
 import HighchartsReact from "highcharts-react-official";
 import Highcharts from "highcharts";
+import { CHART_CONTAINER_STYLE } from "../../../constants/chart";
 import { TIMEZONE_FRONT } from "../../../constants/time";
-import { getTimezoneOffset } from "date-fns-tz";
 import { PeriodData } from "../../../types/Contents";
 
 type Props = {
@@ -20,7 +20,7 @@ const TransitionLineChart = (props: Props) => {
       text: "",
     },
     time: {
-      timezoneOffset: (getTimezoneOffset(TIMEZONE_FRONT) / 1000 / 60) * -1,
+      timezone: TIMEZONE_FRONT,
     },
     chart: {
       marginRight: 55,
@@ -71,9 +71,7 @@ const TransitionLineChart = (props: Props) => {
     <HighchartsReact
       highcharts={Highcharts}
       options={options}
-      containerProps={{
-        style: { height: "100%", witdh: "100%" },
-      }}
+      containerProps={{ style: CHART_CONTAINER_STYLE }}
     />
   );
 };

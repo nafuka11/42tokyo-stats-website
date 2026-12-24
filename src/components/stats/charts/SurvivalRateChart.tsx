@@ -1,5 +1,6 @@
 import HighchartsReact from "highcharts-react-official";
 import Highcharts from "highcharts";
+import { CHART_CONTAINER_STYLE } from "../../../constants/chart";
 
 type Props = {
   beginAtList: string[];
@@ -33,6 +34,9 @@ const SurvivalRateChart = (props: Props) => {
     },
     xAxis: {
       categories: studentsData.map((v) => beginAtList[v.index]),
+      labels: {
+        style: { fontSize: "11px" },
+      },
     },
     yAxis: {
       title: {
@@ -79,7 +83,7 @@ const SurvivalRateChart = (props: Props) => {
     <HighchartsReact
       highcharts={Highcharts}
       options={options}
-      containerProps={{ style: { height: "100%" } }}
+      containerProps={{ style: CHART_CONTAINER_STYLE }}
     />
   );
 };
