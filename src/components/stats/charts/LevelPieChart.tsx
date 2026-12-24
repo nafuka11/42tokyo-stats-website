@@ -38,6 +38,7 @@ const LevelPieChart = (props: Props) => {
           distance: 20,
         },
         size: "75%",
+        borderRadius: 0,
         borderWidth: 0.2,
         borderColor: "#000000",
       },
