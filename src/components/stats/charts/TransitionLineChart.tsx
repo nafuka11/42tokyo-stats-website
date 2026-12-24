@@ -1,5 +1,5 @@
 import HighchartsReact from "highcharts-react-official";
-import Highcharts from "highcharts";
+import Highcharts from "../../../utils/highcharts";
 import { CHART_CONTAINER_STYLE } from "../../../constants/chart";
 import { TIMEZONE_FRONT } from "../../../constants/time";
 import { PeriodData } from "../../../types/Contents";

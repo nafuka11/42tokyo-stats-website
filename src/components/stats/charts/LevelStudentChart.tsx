@@ -1,5 +1,5 @@
 import HighchartsReact from "highcharts-react-official";
-import Highcharts from "highcharts";
+import Highcharts from "../../../utils/highcharts";
 import { CHART_CONTAINER_STYLE } from "../../../constants/chart";
 import { getLevelColor } from "../../../utils/colors";
 import { getLevelTotalArray } from "../../../services/pick-contents";

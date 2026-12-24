@@ -1,5 +1,5 @@
 import HighchartsReact from "highcharts-react-official";
-import Highcharts from "highcharts";
+import Highcharts from "../../../utils/highcharts";
 import { getLevelColor } from "../../../utils/colors";
 import { excludeTotalFromRow } from "../../../services/pick-contents";
 
@@ -38,7 +38,6 @@ const LevelPieChart = (props: Props) => {
           distance: 20,
         },
         size: "75%",
-        borderRadius: 0,
         borderWidth: 0.2,
         borderColor: "#000000",
       },
