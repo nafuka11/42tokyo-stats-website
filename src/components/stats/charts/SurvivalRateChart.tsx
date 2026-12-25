@@ -1,5 +1,6 @@
 import HighchartsReact from "highcharts-react-official";
-import Highcharts from "highcharts";
+import Highcharts from "../../../utils/highcharts";
+import { CHART_CONTAINER_STYLE } from "../../../constants/chart";
 
 type Props = {
   beginAtList: string[];
@@ -33,12 +34,20 @@ const SurvivalRateChart = (props: Props) => {
     },
     xAxis: {
       categories: studentsData.map((v) => beginAtList[v.index]),
+      labels: {
+        // v12はdistanceの分だけラベルの幅を狭め、収まらない文字を省略する。
+        // スマホ幅でも年が読めるよう、幅はv10と同じにして省略を無効にし、位置はxで指定する
+        distance: 10,
+        x: -15,
+        style: { textOverflow: "none" },
+      },
     },
     yAxis: {
       title: {
         text: "",
       },
       labels: {
+        distance: 8,
         format: "{value}%",
       },
       max: 100,
@@ -79,7 +88,7 @@ const SurvivalRateChart = (props: Props) => {
     <HighchartsReact
       highcharts={Highcharts}
       options={options}
-      containerProps={{ style: { height: "100%" } }}
+      containerProps={{ style: CHART_CONTAINER_STYLE }}
     />
   );
 };

@@ -1,5 +1,5 @@
 import HighchartsReact from "highcharts-react-official";
-import Highcharts from "highcharts";
+import Highcharts from "../../../utils/highcharts";
 import { getLevelColor } from "../../../utils/colors";
 import { excludeTotalFromRow } from "../../../services/pick-contents";
 
