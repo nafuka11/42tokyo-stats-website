@@ -35,7 +35,11 @@ const SurvivalRateChart = (props: Props) => {
     xAxis: {
       categories: studentsData.map((v) => beginAtList[v.index]),
       labels: {
-        distance: 15,
+        // v12はdistanceの分だけラベルの幅を狭め、収まらない文字を省略する。
+        // スマホ幅でも年が読めるよう、幅はv10と同じにして省略を無効にし、位置はxで指定する
+        distance: 10,
+        x: -15,
+        style: { textOverflow: "none" },
       },
     },
     yAxis: {
