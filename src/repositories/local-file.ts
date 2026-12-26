@@ -10,10 +10,6 @@ export const writeContents = async (contents: any) => {
   await writeFileSync(CONTENTS_FILE, JSON.stringify(contents));
 };
 
-export const readContents = (): Contents => {
-  return readLocalContents(CONTENTS_FILE);
-};
-
 export const readDemoContents = (): Contents => {
   return readLocalContents(DEMO_FILE);
 };
