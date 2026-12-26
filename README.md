@@ -21,7 +21,7 @@ TypeScript / Next.js / React / MUI / Highcharts / NextAuth.js / Google Cloud Sto
 
 ### アーキテクチャ図
 
-公開していた当時の構成です。データの収集は [nafuka11/42tokyo\-stats\-data\-collector](https://github.com/nafuka11/42tokyo-stats-data-collector) が担当しています。
+公開していた当時の構成です。データの収集には、別途作成したCloud Functionsを使用していました。
 
 ![architecture](docs/architecture.png)
 
@@ -41,7 +41,7 @@ TypeScript / Next.js / React / MUI / Highcharts / NextAuth.js / Google Cloud Sto
 - Google Cloudのサービスアカウントキー
   - サービスアカウントには「Cloud Storage for Firebase サービス エージェント」のロールが必要です。
 - Google Cloud Storageのバケット
-  - [nafuka11/42tokyo\-stats\-data\-collector](https://github.com/nafuka11/42tokyo-stats-data-collector) を使ってデータを収集しているバケットを指定ください。
+  - 42 APIから収集したデータを保存しているバケットを指定ください。データの収集に使用していたリポジトリは公開していません。
 - Vercelの [Deploy Hook](https://vercel.com/docs/concepts/git/deploy-hooks)
   - 定期デプロイをする場合、必要です。
 
