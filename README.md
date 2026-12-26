@@ -1,19 +1,33 @@
 # 42tokyo-stats-website
 
+> [!NOTE]
+> このプロジェクトはメンテナンスを終了しています。
+> デモは閲覧用に公開しており、表示されるデータはすべて架空のものです。
+
+**デモ: https://42tokyo-stats.vercel.app/demo** (ログイン不要)
+
+[![デモページの画面](docs/demo.png)](https://42tokyo-stats.vercel.app/demo)
+
 ## 概要
 
-42Tokyoの統計情報を表示するウェブサイトです。
+42Tokyoの学生の進捗を可視化するダッシュボードです。
+42 APIから集めたデータを集計し、学生数の推移、レベル分布、生存率などをグラフで表示します。
 
-学生の進捗を知るために作成しました。
+学生向けの公開は2025年1月に終了しました。42 APIの利用規約に沿って運用を続けるには、構成を大幅に変更する必要があったためです。
 
-### URL
+### 使用技術
 
-| 対象             | URL                                                          |
-| ---------------- | ------------------------------------------------------------ |
-| 42の学生         | https://42tokyo-stats.vercel.app/                            |
-| 42の学生以外の方 | https://42tokyo-stats.vercel.app/demo (デモページを見ることができます) |
+TypeScript / Next.js / React / MUI / Highcharts / NextAuth.js / Google Cloud Storage / Vercel
+
+### アーキテクチャ図
+
+公開していた当時の構成です。データの収集には、別途作成したCloud Functionsを使用していました。
+
+![architecture](docs/architecture.png)
 
 ## スタートガイド
+
+以下は、サイトを公開していた当時の手順です。
 
 ### 必要物
 
@@ -27,7 +41,7 @@
 - Google Cloudのサービスアカウントキー
   - サービスアカウントには「Cloud Storage for Firebase サービス エージェント」のロールが必要です。
 - Google Cloud Storageのバケット
-  - [nafuka11/42tokyo\-stats\-data\-collector](https://github.com/nafuka11/42tokyo-stats-data-collector) を使ってデータを収集しているバケットを指定ください。
+  - 42 APIから収集したデータを保存しているバケットを指定ください。データの収集に使用していたリポジトリは公開していません。
 - Vercelの [Deploy Hook](https://vercel.com/docs/concepts/git/deploy-hooks)
   - 定期デプロイをする場合、必要です。
 
@@ -99,10 +113,6 @@
 （workflowファイルでは00:05に設定していますが、GitHub Actionsのcronはタイムラグが発生します）
 
 ## 開発者向け情報
-
-### アーキテクチャ図
-
-![architecture](docs/architecture.png)
 
 ### ディレクトリ構成
 
